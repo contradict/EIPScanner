@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdlib>
+#include <iomanip>
 #include <random>
 
 #include "ConnectionManager.h"
@@ -188,11 +189,11 @@ namespace eipScanner {
 					static_cast<cip::CipUsint>(ConnectionManagerServiceCodes::FORWARD_CLOSE),
 					EPath(6, 1), request.pack());
 
-			if (messageRouterResponse.getGeneralStatusCode() != GeneralStatusCodes::SUCCESS) {
+			auto statusCode = static_cast<unsigned int>(messageRouterResponse.getGeneralStatusCode());
+			if (statusCode != GeneralStatusCodes::SUCCESS) {
 				Logger(LogLevel::WARNING)
 					<< "Failed to close the connection in target with error=0x"
-					<< std::hex
-					<< messageRouterResponse.getGeneralStatusCode()
+					<< std::hex << std::setw(2) << std::setfill('0') << statusCode
 					<< ". But the connection is removed from ConnectionManager anyway";
 			}
 

@@ -1,6 +1,7 @@
 //
 // Created by Aleksey Timin on 11/16/19.
 //
+#include <iomanip>
 #include <stdexcept>
 #include "MessageRouterResponse.h"
 #include "utils/Buffer.h"
@@ -80,13 +81,11 @@ namespace cip {
 
 	void logGeneralAndAdditionalStatus(const MessageRouterResponse &response) {
 		Logger logger(LogLevel::ERROR);
-		logger << "Message Router error=0x"
-			   << std::hex << response.getGeneralStatusCode()
-			   << " additional statuses ";
+		auto statusCode = static_cast<unsigned int>(response.getGeneralStatusCode());
+		logger << "Message Router error=0x" << std::hex << std::setw(2) << std::setfill('0')
+        << statusCode << " additional statuses ";
 		for (auto& additionalStatus : response.getAdditionalStatus()) {
-			logger << "[0x"
-				   << additionalStatus
-				   << "]";
+			logger << "[0x" << std::hex << std::setw(4) << std::setfill('0') << additionalStatus << "]";
 		}
 	}
 }

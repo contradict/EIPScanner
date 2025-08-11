@@ -1,5 +1,6 @@
 /cmake-*
 /build
+.cache
 .idea
 docs/build/
 docs/source/doxyoutput/

@@ -3,6 +3,7 @@
 //
 
 #include <cassert>
+#include <iomanip>
 #include "eip/EncapsPacketFactory.h"
 #include "utils/Buffer.h"
 #include "MessageRouter.h"
@@ -19,10 +20,9 @@ namespace eipScanner {
 	using eip::CommonPacketItemFactory;
 	using eip::CommonPacket;
 	using eip::CommonPacketItem;
-	using eip::EncapsPacket;
 	using eip::EncapsPacketFactory;
 
-	MessageRouter::MessageRouter(bool use_8_bit_path_segments) 
+	MessageRouter::MessageRouter(bool use_8_bit_path_segments)
     : _use_8_bit_path_segments(use_8_bit_path_segments)
     {};
 
@@ -40,8 +40,8 @@ namespace eipScanner {
 							   const std::vector<eip::CommonPacketItem>& additionalPacketItems) const {
 		assert(si);
 
-		Logger(LogLevel::INFO) << "Send request: service=0x" << std::hex << static_cast<int>(service)
-							   << " epath=" << path.toString();
+		Logger(LogLevel::INFO) << "Send request: service=0x" << std::hex << std::setw(2) << std::setfill('0')
+		             << static_cast<unsigned int>(service) << " epath=" << path.toString();
 
 		MessageRouterRequest request{service, path, data, _use_8_bit_path_segments};
 
